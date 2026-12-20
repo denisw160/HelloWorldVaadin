@@ -17,14 +17,14 @@ Hub). Keep it small and simple; don't add features that the demo doesn't need.
 ## Tech stack
 
 - Java 25, Maven via the wrapper (`./mvnw`, on Windows `mvnw.cmd`). Never require a globally installed Maven.
-- Vaadin 25.3 (Flow, server-side Java UI; **no** Hilla/React), Aura theme.
-- Spring Boot 4.1 (Jakarta EE 11 / Servlet 6.1). Spring Boot 3.x APIs and `javax.*` don't apply.
+- Vaadin 25.4 (Flow, server-side Java UI; **no** Hilla/React), Aura theme.
+- Spring Boot 4.2 (Jakarta EE 11 / Servlet 6.1). Spring Boot 3.x APIs and `javax.*` don't apply.
 - Spring Boot Actuator, only the `health` endpoint is exposed.
 
 ## Vaadin conventions
 
 - Vaadin changes faster than model training data. **Before writing Vaadin code, use the Vaadin MCP server**
-  (configured in `.mcp.json`): `get_vaadin_primer`, `search_vaadin_docs` and `get_java_symbol` for version 25.3.
+  (configured in `.mcp.json`): `get_vaadin_primer`, `search_vaadin_docs` and `get_java_symbol` for version 25.4.
   Don't guess APIs.
 - Theme: Aura is loaded via `@StyleSheet(Aura.STYLESHEET)` in `AppShell`. The default color scheme is
   `@ColorScheme(LIGHT_DARK)` (follows the OS); the view switches it with `Page.setColorScheme()`. Never use the
@@ -58,7 +58,7 @@ Hub). Keep it small and simple; don't add features that the demo doesn't need.
 
 ## Versioning and packaging
 
-- The version is the CI-friendly property `<revision>` in `pom.xml` (default `0.1.0-SNAPSHOT`). Don't hard-code
+- The version is the CI-friendly property `<revision>` in `pom.xml` (default `0.0.0-SNAPSHOT`). Don't hard-code
   versions elsewhere; don't commit version bumps. Releases set the version from the Git tag.
 - Packaging is controlled by the property `packaging.type` (`jar` by default, `war` in the `war` profile). The `war`
   profile marks `spring-boot-starter-tomcat` as `provided`.

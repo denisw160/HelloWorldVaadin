@@ -8,7 +8,7 @@
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk AS build
 
 # Application version, set by the release workflow (e.g. 1.2.3)
-ARG REVISION=0.1.0-SNAPSHOT
+ARG REVISION=0.0.0-SNAPSHOT
 
 WORKDIR /build
 
@@ -30,7 +30,7 @@ RUN --mount=type=cache,target=/root/.m2 \
 # ---------------------------------------------------------------------------
 FROM eclipse-temurin:25-jre-alpine
 
-ARG REVISION=0.1.0-SNAPSHOT
+ARG REVISION=0.0.0-SNAPSHOT
 LABEL org.opencontainers.image.title="hello-world-vaadin" \
       org.opencontainers.image.description="Minimal Vaadin Flow Hello World application" \
       org.opencontainers.image.source="https://github.com/denisw160/HelloWorldVaadin" \

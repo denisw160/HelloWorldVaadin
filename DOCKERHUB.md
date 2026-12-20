@@ -20,8 +20,8 @@ Then open [http://localhost:8080](http://localhost:8080).
 | Tag       | Description                                                     |
 |-----------|-----------------------------------------------------------------|
 | `latest`  | The most recent release                                         |
-| `X.Y.Z`   | A specific release, e.g. `0.1.0` (recommended for deployments)  |
-| `X.Y`     | The newest patch release of a minor version, e.g. `0.1`         |
+| `X.Y.Z`   | A specific release, e.g. `1.0.0` (recommended for deployments)  |
+| `X.Y`     | The newest patch release of a minor version, e.g. `1.0`         |
 
 Release candidates (e.g. `1.0.0-rc.1`) only get their full version tag, never `latest`.
 

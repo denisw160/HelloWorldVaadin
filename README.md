@@ -21,8 +21,8 @@ The same code base produces three artifacts:
 ## Tech stack
 
 - Java 25
-- Vaadin 25.3 (Flow, Aura theme)
-- Spring Boot 4.1 (with Actuator for health checks)
+- Vaadin 25.4 (Flow, Aura theme)
+- Spring Boot 4.2 (with Actuator for health checks)
 - Maven (via the included Maven Wrapper)
 
 ## Quick start
@@ -62,7 +62,7 @@ Every build creates the optimized production frontend bundle. No separate produc
 
 ```bash
 ./mvnw clean package
-java -jar target/hello-world-vaadin-0.1.0-SNAPSHOT.jar
+java -jar target/hello-world-vaadin-0.0.0-SNAPSHOT.jar
 ```
 
 ### WAR for Tomcat
@@ -99,7 +99,7 @@ To build a specific version, pass `--build-arg REVISION=1.2.3`.
 ### Version number
 
 The version is defined once in `pom.xml` as `<revision>` (CI-friendly versioning). Local builds use
-`0.1.0-SNAPSHOT`. The release workflow overrides it with the version from the Git tag (`-Drevision=1.2.3`), so you
+`0.0.0-SNAPSHOT`. The release workflow overrides it with the version from the Git tag (`-Drevision=1.2.3`), so you
 never commit a version bump.
 
 ## Health check
@@ -139,8 +139,8 @@ The JAR and WAR are available as workflow artifacts for 7 days.
 Pushing a version tag creates a release:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v1.2.3
+git push origin v1.2.3
 ```
 
 The workflow then:

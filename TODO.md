@@ -4,7 +4,9 @@ Open items and ideas for later. Move an item to "Done" (or delete it) once it's 
 
 ## Open
 
-_Nothing open at the moment._
+- [ ] Enable Vaadin's built-in strict Content Security Policy (`vaadin.contentSecurityPolicy=strict`, new in
+  Vaadin 25.4) and test that the header is sent.
+- [ ] Simplify `ActuatorHealthTest` with Spring Boot's `RestTestClient` instead of a hand-written `HttpClient`.
 
 ## Done
 
