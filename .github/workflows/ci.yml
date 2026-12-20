@@ -77,4 +77,5 @@ jobs:
           curl -fs http://localhost:8080/actuator/health > /dev/null || { docker logs app; exit 1; }
 
       - name: Check enforced Content Security Policy
-        run: curl -fs -D - -o /dev/null http://localhost:8080/ | grep -i "^content-security-policy: .*'strict-dynamic'"
+        run: |
+          curl -fs -D - -o /dev/null http://localhost:8080/ | grep -i "^content-security-policy: .*'strict-dynamic'"
