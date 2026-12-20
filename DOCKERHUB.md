@@ -32,6 +32,7 @@ All tags are multi-arch images for **`linux/amd64`** and **`linux/arm64`**.
 - Java 25 (Eclipse Temurin JRE on Alpine Linux)
 - Vaadin 25 (Flow, Aura theme) in production mode
 - Spring Boot 4 with Actuator health checks
+- Strict, nonce-based Content Security Policy
 - Runs as an unprivileged, non-root user (`app`)
 - SBOM and build provenance attestations
 

@@ -4,12 +4,12 @@ Open items and ideas for later. Move an item to "Done" (or delete it) once it's 
 
 ## Open
 
-- [ ] Enable Vaadin's built-in strict Content Security Policy (`vaadin.contentSecurityPolicy=strict`, new in
-  Vaadin 25.4) and test that the header is sent.
-- [ ] Simplify `ActuatorHealthTest` with Spring Boot's `RestTestClient` instead of a hand-written `HttpClient`.
+_Nothing open at the moment._
 
 ## Done
 
+- [x] Vaadin's built-in strict Content Security Policy (`vaadin.contentSecurityPolicy=strict`), checked in tests and CI.
+- [x] `ActuatorHealthTest` uses Spring Boot's `RestTestClient` instead of a hand-written `HttpClient`.
 - [x] Light/dark color scheme selector (System, Light, Dark), remembered in the session.
 - [x] Docker Hub overview (`DOCKERHUB.md`), synced automatically by a workflow.
 - [x] Hello World view, browserless UI test, health endpoint.

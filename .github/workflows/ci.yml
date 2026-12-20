@@ -71,8 +71,10 @@ jobs:
         run: |
           docker run -d --name app -p 8080:8080 hello-world-vaadin:ci
           for i in $(seq 1 30); do
-            if curl -fs http://localhost:8080/actuator/health; then echo; exit 0; fi
+            if curl -fs http://localhost:8080/actuator/health; then echo; break; fi
             sleep 2
           done
-          docker logs app
-          exit 1
+          curl -fs http://localhost:8080/actuator/health > /dev/null || { docker logs app; exit 1; }
+
+      - name: Check enforced Content Security Policy
+        run: curl -fs -D - -o /dev/null http://localhost:8080/ | grep -i "^content-security-policy: .*'strict-dynamic'"

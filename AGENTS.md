@@ -20,6 +20,8 @@ Hub). Keep it small and simple; don't add features that the demo doesn't need.
 - Vaadin 25.4 (Flow, server-side Java UI; **no** Hilla/React), Aura theme.
 - Spring Boot 4.2 (Jakarta EE 11 / Servlet 6.1). Spring Boot 3.x APIs and `javax.*` don't apply.
 - Spring Boot Actuator, only the `health` endpoint is exposed.
+- Strict Content Security Policy sent by Vaadin (`vaadin.contentSecurityPolicy=strict`). Don't send JavaScript as a
+  string (e.g. `executeJs("...")`); it fails under the policy. Use the typed Java APIs instead.
 
 ## Vaadin conventions
 
@@ -66,7 +68,8 @@ Hub). Keep it small and simple; don't add features that the demo doesn't need.
 
 ## CI/CD
 
-- `.github/workflows/ci.yml`: build and test the JAR, build the WAR, build and smoke-test the Docker image.
+- `.github/workflows/ci.yml`: build and test the JAR, build the WAR, build and smoke-test the Docker image (health
+  endpoint and enforced Content Security Policy header).
 - `.github/workflows/release.yml`: triggered by tags `v*.*.*`; publishes a GitHub Release (JAR, WAR, `SHA256SUMS`)
   and the multi-arch Docker image to Docker Hub. Needs the secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`;
   optional variable `DOCKERHUB_IMAGE`.

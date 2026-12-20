@@ -112,6 +112,13 @@ never commit a version bump.
 
 Only the health endpoint is exposed. No other Actuator endpoints are reachable over HTTP.
 
+## Content Security Policy
+
+Vaadin sends a strict, nonce-based Content Security Policy (`vaadin.contentSecurityPolicy=strict` in
+`application.properties`): the browser only runs scripts that carry the nonce of the page, and no JavaScript compiled
+from strings (`'unsafe-eval'`). The policy is enforced in production mode (JAR, WAR, Docker image). In development mode,
+Vaadin sends it as `Content-Security-Policy-Report-Only`, so the browser only reports violations in its console.
+
 ## Tests
 
 ```bash
@@ -121,6 +128,7 @@ Only the health endpoint is exposed. No other Actuator endpoints are reachable o
 - `HelloWorldViewTest` is a [browserless UI test](https://vaadin.com/docs/latest/building-apps/testing/browserless).
   It drives the real view on the server side, without a browser: greeting and color scheme selector.
 - `ActuatorHealthTest` starts the application on a random port and checks the health endpoint.
+- `ContentSecurityPolicyTest` checks that the page is served with the strict Content Security Policy.
 
 ## Continuous integration and releases
 
@@ -130,7 +138,8 @@ Runs on every push to `main`, on pull requests and on manual dispatch:
 
 1. Builds the JAR and runs all tests.
 2. Builds the WAR.
-3. Builds the Docker image and smoke-tests the container health endpoint (nothing is pushed).
+3. Builds the Docker image, smoke-tests the container health endpoint and checks that the enforced Content Security
+   Policy header is sent (nothing is pushed).
 
 The JAR and WAR are available as workflow artifacts for 7 days.
 
