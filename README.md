@@ -44,12 +44,12 @@ For hot reloading of Java changes, run the application from your IDE with the Va
 ```
 src/main/java/me/wirries/sample/
 ├── Application.java          Spring Boot entry point (also the WAR servlet initializer)
-├── AppShell.java             Page shell: theme (Aura), default color scheme and global stylesheets
+├── AppShell.java             Page shell: theme (Aura), default color scheme, global stylesheets and favicon
 └── hello/HelloWorldView.java The single view, mapped to "/"
 src/main/resources/
 ├── application.properties    Configuration (port, Vaadin, Actuator)
 ├── banner.txt                Startup banner with app, Vaadin, Spring Boot and Java versions
-└── META-INF/resources/styles.css
+└── META-INF/resources/       Static files: styles.css and icons/favicon.svg
 src/test/java/...             Browserless UI tests and a health endpoint test
 .github/workflows/            CI and release pipelines
 ```
@@ -129,6 +129,7 @@ Vaadin sends it as `Content-Security-Policy-Report-Only`, so the browser only re
   It drives the real view on the server side, without a browser: greeting and color scheme selector.
 - `ActuatorHealthTest` starts the application on a random port and checks the health endpoint.
 - `ContentSecurityPolicyTest` checks that the page is served with the strict Content Security Policy.
+- `FaviconTest` checks that the page links the favicon and that the icon is served.
 
 ## Continuous integration and releases
 
