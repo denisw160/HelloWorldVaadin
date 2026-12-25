@@ -36,7 +36,7 @@
         <revision>0.0.0-SNAPSHOT</revision>
         <packaging.type>jar</packaging.type>
         <java.version>25</java.version>
-        <vaadin.version>25.4.0</vaadin.version>
+        <vaadin.version>25.4.1</vaadin.version>
     </properties>
 
     <dependencyManagement>
